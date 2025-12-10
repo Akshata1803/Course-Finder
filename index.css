@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #f0f4f8;
+  /* Light blue-gray background */
+  --color-brand-gray: #ffffff;
+  /* White panels */
+  --color-brand-accent: #0066ff;
+  /* Professional Blue */
+  --color-brand-text: #1a202c;
+  /* Dark slate text */
+  --color-brand-muted: #64748b;
+  /* Slate muted text */
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --shadow-neon: 0 4px 20px rgba(0, 102, 255, 0.15);
+  /* Soft blue shadow */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-dark);
+    color: var(--color-brand-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-brand-gray/50 backdrop-blur-md border border-brand-gray/30;
+  }
+
+
+  .input-base {
+    @apply bg-brand-gray border border-brand-muted/30 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none text-brand-text placeholder-brand-muted/50 transition-all duration-300;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+  }
+}
